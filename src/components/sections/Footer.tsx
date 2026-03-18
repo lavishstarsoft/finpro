@@ -146,14 +146,27 @@ export default function Footer() {
 
         <Separator className="bg-white/10 mb-8" />
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/30">
-          <p>&copy; {new Date().getFullYear()} Finpro Consulting & Outsourcing. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-white/50 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-white/50 transition-colors">
-              Terms of Service
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/30">
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+            <p>&copy; {new Date().getFullYear()} Finpro Consulting & Outsourcing. All rights reserved.</p>
+            <div className="flex gap-6">
+              <a href="#" className="hover:text-white/50 transition-colors">
+                Privacy Policy
+              </a>
+              <a href="#" className="hover:text-white/50 transition-colors">
+                Terms of Service
+              </a>
+            </div>
+          </div>
+          <div className="flex items-center gap-1">
+            <span>Designed and Developed by</span>
+            <a
+              href="https://www.lavishstar.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-blue hover:underline transition-all font-medium"
+            >
+              Lavishstar Technologies
             </a>
           </div>
         </div>

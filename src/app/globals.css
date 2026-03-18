@@ -1,93 +1,172 @@
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 84% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 5%;
+    --primary: 199 73% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 232 37% 33%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 204 80% 94%;
+    --accent-foreground: 197 82% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 199 78% 40%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-@layer base {
-  :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-20 md:py-28;
   }
-  .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
   }
-  .theme {
-    --font-sans: var(--font-sans);
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-lg;
   }
-  * {
-    @apply border-border outline-ring/50;
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-indigo;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  /* CSS animations -- no JS dependency, instant render */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out both;
   }
-  html {
-    @apply font-sans;
+  .animate-fade-in-up-d1 { animation: fadeInUp 0.6s ease-out 0.1s both; }
+  .animate-fade-in-up-d2 { animation: fadeInUp 0.6s ease-out 0.2s both; }
+  .animate-fade-in-up-d3 { animation: fadeInUp 0.6s ease-out 0.3s both; }
+  .animate-fade-in-up-d4 { animation: fadeInUp 0.6s ease-out 0.4s both; }
+  .animate-fade-in-up-d5 { animation: fadeInUp 0.6s ease-out 0.5s both; }
+  .animate-fade-in-up-d6 { animation: fadeInUp 0.6s ease-out 0.6s both; }
+
+  .animate-fade-in-scale {
+    animation: fadeInScale 0.5s ease-out both;
+  }
+  .animate-fade-in-scale-d3 { animation: fadeInScale 0.5s ease-out 0.3s both; }
+  .animate-fade-in-scale-d4 { animation: fadeInScale 0.5s ease-out 0.4s both; }
+  .animate-fade-in-scale-d5 { animation: fadeInScale 0.5s ease-out 0.5s both; }
+  .animate-fade-in-scale-d6 { animation: fadeInScale 0.5s ease-out 0.6s both; }
+  .animate-fade-in-scale-d7 { animation: fadeInScale 0.5s ease-out 0.7s both; }
+  .animate-fade-in-scale-d8 { animation: fadeInScale 0.5s ease-out 0.8s both; }
+
+  .animate-slide-down {
+    animation: slideDown 0.6s ease-out both;
+  }
+}
+
+/* Thin scrollbar for modal */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(214 32% 91%) transparent;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(214 32% 85%);
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(214 32% 75%);
+}
+
+/* Logo marquee infinite scroll */
+.logo-marquee {
+  width: 100%;
+}
+.logo-marquee-track {
+  animation: marquee 30s linear infinite;
+}
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-100px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal animations */
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.6s ease-out both; }
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-fade-in-up-d1,
+  .animate-fade-in-up-d2,
+  .animate-fade-in-up-d3,
+  .animate-fade-in-up-d4,
+  .animate-fade-in-up-d5,
+  .animate-fade-in-up-d6,
+  .animate-fade-in-scale,
+  .animate-fade-in-scale-d3,
+  .animate-fade-in-scale-d4,
+  .animate-fade-in-scale-d5,
+  .animate-fade-in-scale-d6,
+  .animate-fade-in-scale-d7,
+  .animate-fade-in-scale-d8,
+  .animate-slide-down {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

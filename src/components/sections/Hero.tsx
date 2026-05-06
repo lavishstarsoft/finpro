@@ -145,9 +145,9 @@ export default function Hero() {
           </div>
 
           {/* Headline */}
-          <h1 className="animate-fade-in-up-d1 text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-brand-navy leading-[1.1] tracking-tight mb-5">
+          <h1 className="animate-fade-in-up-d1 flex flex-col items-center text-[clamp(0.7rem,6.5vw,4rem)] font-bold text-brand-navy leading-[1.2] md:leading-[1.1] tracking-tight mb-5">
             <span className="whitespace-nowrap">Smart Financial <span className="text-brand-blue">Compliance</span></span>
-            <br className="hidden md:block" /> for Growing Businesses.
+            <span className="whitespace-nowrap text-brand-navy/80">for Growing Businesses.</span>
           </h1>
 
           {/* Subheadline */}

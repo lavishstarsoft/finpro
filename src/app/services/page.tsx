@@ -150,11 +150,11 @@ function FadeIn({ children, delay = 0, className = "" }: {
   children: React.ReactNode; delay?: number; className?: string;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -50px 0px" });
   return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay }} className={className}>
+    <motion.div ref={ref} initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }} className={className}>
       {children}
     </motion.div>
   );
@@ -227,7 +227,7 @@ export default function ServicesPage() {
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy hover:border-brand-blue/40 hover:text-brand-blue shadow-sm transition-all duration-200"
                   >
                     <s.icon className="w-3.5 h-3.5" />
-                    {s.title.split(" ")[0]}
+                    {s.title}
                   </a>
                 ))}
               </div>
@@ -253,13 +253,10 @@ export default function ServicesPage() {
                     <div className={`w-14 h-14 rounded-2xl ${service.iconBg} flex items-center justify-center mb-5`}>
                       <service.icon className={`w-7 h-7 ${service.iconColor}`} />
                     </div>
-                    <div className={`inline-block text-[11px] font-bold tracking-wider uppercase mb-3 px-3 py-1 rounded-full bg-gradient-to-r ${service.accent} text-white`}>
-                      Service {String(idx + 1).padStart(2, "0")}
-                    </div>
                     <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-brand-navy mb-4 leading-tight">
                       {service.title}
                     </h2>
-                    <p className="text-gray-500 leading-relaxed mb-8">
+                    <p className="text-gray-500 leading-relaxed mb-8 text-justify">
                       {service.short}
                     </p>
                   </FadeIn>
@@ -279,9 +276,9 @@ export default function ServicesPage() {
                   )}
 
                   <FadeIn delay={0.15}>
-                    <ConsultationButton className="mt-8 bg-brand-navy hover:bg-brand-navy/90 text-white rounded-full px-6 h-11 text-sm font-semibold group">
+                    <ConsultationButton className={`mt-8 bg-gradient-to-r ${service.accent} text-white rounded-full px-7 h-12 text-sm font-bold shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl group`}>
                       <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                        Enquire About This Service
+                        Enquire About {service.title}
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                     </ConsultationButton>
@@ -304,7 +301,7 @@ export default function ServicesPage() {
                         <h4 className="text-sm font-bold text-brand-navy mb-1 leading-snug">
                           {item.name}
                         </h4>
-                        <p className="text-xs text-gray-400 leading-relaxed">
+                        <p className="text-xs text-gray-400 leading-relaxed text-justify">
                           {item.desc}
                         </p>
                       </motion.div>
@@ -368,7 +365,7 @@ export default function ServicesPage() {
                       Not Sure Which Service <br className="hidden md:block" />
                       <span className="gradient-text">You Need?</span>
                     </h2>
-                    <p className="text-gray-500 leading-relaxed">
+                    <p className="text-gray-500 leading-relaxed text-justify">
                       Talk to our experts — we'll assess your requirements and recommend exactly what your business needs.
                     </p>
                   </div>

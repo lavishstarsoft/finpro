@@ -87,11 +87,11 @@ function FadeIn({ children, delay = 0, className = "" }: {
   children: React.ReactNode; delay?: number; className?: string;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -50px 0px" });
   return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 22 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.48, delay }} className={className}>
+    <motion.div ref={ref} initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }} className={className}>
       {children}
     </motion.div>
   );
@@ -133,7 +133,7 @@ function FaqAccordion({ q, a, index }: { q: string; a: string; index: number }) 
           >
             <div className="px-6 pb-5 pt-1 bg-white">
               <div className="h-px bg-gray-100 mb-4" />
-              <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
+              <p className="text-sm text-gray-500 leading-relaxed text-justify">{a}</p>
             </div>
           </motion.div>
         )}
@@ -219,7 +219,7 @@ export default function FaqPage() {
                 Frequently Asked <br />
                 <span className="gradient-text">Questions</span>
               </h1>
-              <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">
+              <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed text-justify md:text-center">
                 Quick answers to the most common questions about our services,
                 tax compliance, and business registration in India.
               </p>
@@ -366,7 +366,7 @@ export default function FaqPage() {
                     <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
                       Still Have Questions?
                     </h3>
-                    <p className="text-white/50 text-sm leading-relaxed max-w-sm">
+                    <p className="text-white/50 text-sm leading-relaxed max-w-sm text-justify">
                       Can't find what you're looking for? Talk to our experts — we're happy to help with any compliance or registration query.
                     </p>
                   </div>

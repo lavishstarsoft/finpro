@@ -71,7 +71,7 @@ const milestones = [
   {
     year: "2016",
     title: "Born in India's Reform Wave",
-    desc: "Founded in Hyderabad during the IBC enactment and Demonetization — when businesses needed compliance experts most. We stepped in with structured bookkeeping and registration support.",
+    desc: "Founded in Hyderabad during the IBC Enactment and Demonetization — when businesses needed compliance experts most. We stepped in with structured bookkeeping and registration support.",
     tag: "Foundation",
   },
   {
@@ -89,7 +89,7 @@ const milestones = [
   {
     year: "2020",
     title: "Digital-First Pivot During COVID",
-    desc: "Navigated MCA's Fresh Start Scheme, extended GST deadlines, and Vivad se Vishwas settlement for dozens of clients — all remotely, proving our cloud-first model at scale.",
+    desc: "Navigated MCA's Fresh Start Scheme, extended GST deadlines, and Vivad Se Vishwas settlement for dozens of clients — all remotely, proving our cloud-first model at scale.",
     tag: "Digital Pivot",
   },
   {
@@ -103,6 +103,12 @@ const milestones = [
     title: "New Tax Regime Advisory Boom",
     desc: "Ran regime-comparison analyses for 300+ salaried professionals after Budget 2023 made the New Income Tax Regime the default. Crossed 400+ active clients across IT, manufacturing & healthcare.",
     tag: "400+ Clients",
+  },
+  {
+    year: "2024",
+    title: "Income Tax Migration Services",
+    desc: "Pioneered seamless data migration for clients moving from legacy bookkeeping to advanced cloud-taxation frameworks, ensuring zero compliance gaps during the transition.",
+    tag: "Tech-Adoption",
   },
   {
     year: "2024",
@@ -137,13 +143,13 @@ function FadeIn({
   className?: string;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -50px 0px" });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
       className={className}
     >
       {children}
@@ -191,7 +197,7 @@ export default function AboutPage() {
                 Your Trusted <br />
                 <span className="gradient-text">Financial Partner</span>
               </h1>
-              <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-2xl mx-auto mb-12 leading-relaxed">
+              <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-2xl mx-auto mb-12 leading-relaxed text-justify md:text-center">
                 Since 2016, Finpro has simplified compliance, taxation, and
                 financial advisory for 500+ businesses across India.
               </p>
@@ -280,19 +286,19 @@ export default function AboutPage() {
                   </h2>
                 </FadeIn>
                 <FadeIn delay={0.1}>
-                  <p className="text-gray-500 leading-relaxed mb-5">
+                  <p className="text-gray-500 leading-relaxed mb-5 text-justify">
                     Finpro was founded in Hyderabad in 2016 by Chartered
                     Accountants, Company Secretaries, and financial professionals
                     who saw one clear problem — businesses wasting too much time
                     on compliance instead of building great products.
                   </p>
-                  <p className="text-gray-500 leading-relaxed mb-5">
+                  <p className="text-gray-500 leading-relaxed mb-5 text-justify">
                     By combining deep domain expertise with a genuine
                     client-first mindset, we handle the full complexity of Indian
                     taxation, GST, ROC filings, and financial advisory — so our
                     clients never have to worry about it.
                   </p>
-                  <p className="text-gray-500 leading-relaxed">
+                  <p className="text-gray-500 leading-relaxed text-justify">
                     Today we serve 500+ businesses across industries, from
                     early-stage startups to established enterprises, with the
                     same commitment to accuracy, timeliness, and trust we started
@@ -334,7 +340,7 @@ export default function AboutPage() {
                       <h3 className="text-xl font-bold text-brand-navy mb-3">
                         {card.title}
                       </h3>
-                      <p className="text-sm text-gray-500 leading-relaxed">
+                      <p className="text-sm text-gray-500 leading-relaxed text-justify">
                         {card.desc}
                       </p>
                     </div>
@@ -421,7 +427,7 @@ export default function AboutPage() {
                 {milestones.map((m, i) => {
                   const isLeft = i % 2 === 0;
                   return (
-                    <FadeIn key={m.year} delay={0.08 * i}>
+                    <FadeIn key={m.title} delay={0.08 * i}>
                       <div
                         className={`relative md:flex md:items-center md:mb-10 ${
                           isLeft ? "" : "md:flex-row-reverse"
@@ -449,7 +455,7 @@ export default function AboutPage() {
                             <h3 className="text-base font-bold text-brand-navy mb-2">
                               {m.title}
                             </h3>
-                            <p className="text-sm text-gray-500 leading-relaxed">
+                            <p className="text-sm text-gray-500 leading-relaxed text-justify">
                               {m.desc}
                             </p>
                           </div>

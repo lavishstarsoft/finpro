@@ -134,7 +134,7 @@ export default function Statistics() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.55, delay: 0.25 }}
-                className="text-sm text-gray-400 mt-1.5"
+                className="text-sm text-gray-400 mt-1.5 text-justify"
               >
                 Real numbers from real partnerships. No fluff, just outcomes.
               </motion.p>
@@ -188,7 +188,7 @@ export default function Statistics() {
                 <p className="text-sm font-semibold text-brand-navy mb-1">
                   {stat.label}
                 </p>
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <p className="text-xs text-gray-400 leading-relaxed text-justify">
                   {stat.description}
                 </p>
               </motion.div>
@@ -218,7 +218,7 @@ export default function Statistics() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.55, delay: 0.4 }}
-                className="text-sm text-gray-400 leading-relaxed"
+                className="text-sm text-gray-400 leading-relaxed text-justify"
               >
                 From startup registrations to enterprise-level compliance, we
                 bring the expertise and precision your business deserves. Partner

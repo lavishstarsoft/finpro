@@ -3,7 +3,6 @@ import Hero from "@/components/sections/Hero";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
-import Process from "@/components/sections/Process";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import StatisticsWrapper from "@/components/sections/StatisticsWrapper";
 import Testimonials from "@/components/sections/Testimonials";
@@ -23,7 +22,6 @@ export default function Home() {
           <LogoMarquee />
           <About />
           <Services />
-          <Process />
         </div>
 
         {/* Statistics */}
@@ -35,7 +33,7 @@ export default function Home() {
         <div className="relative z-10 bg-white">
           <WhyChooseUs />
           <Testimonials />
-          <Blog />
+          {/* <Blog /> */}
           <CTA />
         </div>
       </main>

@@ -11,7 +11,6 @@ const navLinks = [
   { label: "Home",        href: "/",         matchPath: "/" },
   { label: "About Us",    href: "/about",     matchPath: "/about" },
   { label: "Our Services",href: "/services",  matchPath: "/services" },
-  { label: "Blog",        href: "/blog",      matchPath: "/blog" },
   { label: "FAQ",         href: "/faq",       matchPath: "/faq" },
   { label: "Contact Us",  href: "/contact",   matchPath: "/contact" },
 ];

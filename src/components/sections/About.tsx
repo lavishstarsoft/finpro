@@ -21,13 +21,13 @@ export default function About() {
               Your Trusted Partner in{" "}
               <span className="gradient-text">Financial Compliance</span>
             </h2>
-            <p className="text-gray-500 leading-relaxed mb-5">
+            <p className="text-gray-500 leading-relaxed mb-5 text-justify">
               Finpro Consulting & Outsourcing has been helping businesses since
               2016 with comprehensive financial compliance, registrations,
               taxation, and advisory services. We combine deep domain expertise
               with a client-first approach to deliver results that matter.
             </p>
-            <p className="text-gray-500 leading-relaxed">
+            <p className="text-gray-500 leading-relaxed text-justify">
               Whether you&apos;re a startup navigating your first compliance
               requirements or an established enterprise optimising your financial
               operations, our team of experienced professionals ensures you stay
@@ -98,7 +98,7 @@ export default function About() {
                     <Rocket className="w-7 h-7 text-white" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-bold text-brand-navy uppercase tracking-wider mb-1">Grow</div>
+                    <div className="text-lg font-extrabold text-brand-blue uppercase tracking-wider mb-1">Grow</div>
                     <p className="text-sm text-gray-500 leading-relaxed">
                       With compliance handled, you focus entirely on scaling your business with confidence.
                     </p>

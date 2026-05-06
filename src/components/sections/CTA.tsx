@@ -65,7 +65,7 @@ export default function CTA() {
           </div>
 
           {/* Headline */}
-          <h2 className="text-center text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold text-white mb-5 leading-[1.15] tracking-tight">
+          <h2 className="text-center font-bold text-white mb-6 leading-[1.1] tracking-tight whitespace-nowrap text-[clamp(0.75rem,3.3vw,4.5rem)] px-4">
             Ready to Simplify Your{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-indigo-300">
               Financial Compliance
@@ -74,7 +74,7 @@ export default function CTA() {
           </h2>
 
           {/* Subtext */}
-          <p className="text-center text-base md:text-lg text-white/50 mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-justify md:text-center text-base md:text-lg text-white/50 mb-10 max-w-2xl mx-auto leading-relaxed">
             Schedule a free consultation with our experts and discover how we
             can streamline your financial operations from day one.
           </p>

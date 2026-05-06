@@ -60,8 +60,8 @@ const heroCards = [
   {
     icon: Building2,
     title: "Business Registration",
-    description:
-      "Pvt Ltd, LLP, OPC, partnership firms, GST, MSME, shops & establishment and import export code registration.",
+      description:
+        "Pvt Ltd, LLP, OPC, partnership firms, GST, MSME, Shops & Establishment and Import Export Code registration.",
     accent: "text-brand-indigo",
     accentBg: "bg-brand-indigo/10",
   },
@@ -146,13 +146,12 @@ export default function Hero() {
 
           {/* Headline */}
           <h1 className="animate-fade-in-up-d1 text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-brand-navy leading-[1.1] tracking-tight mb-5">
-            Smart Financial{" "}
-            <span className="text-brand-blue">Compliance</span> for Growing
-            Businesses.
+            <span className="whitespace-nowrap">Smart Financial <span className="text-brand-blue">Compliance</span></span>
+            <br className="hidden md:block" /> for Growing Businesses.
           </h1>
 
           {/* Subheadline */}
-          <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">
+          <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed text-justify md:text-center">
             We simplify tax, compliance, and financial management so you can
             focus on building your business.
           </p>
@@ -188,7 +187,7 @@ export default function Hero() {
                     <h3 className={`text-base font-bold ${card.accent} mb-1.5`}>
                       {card.title}
                     </h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">
+                    <p className="text-sm text-gray-500 leading-relaxed text-justify">
                       {card.description}
                     </p>
                   </div>

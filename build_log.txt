@@ -1,0 +1,71 @@
+
+> fin_pro@0.1.0 build
+> next build
+
+▲ Next.js 16.2.4 (Turbopack)
+- Environments: .env.local
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.0s
+  Running TypeScript ...
+  Finished TypeScript in 3.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/36) ...
+  Generating static pages using 7 workers (9/36) 
+  Generating static pages using 7 workers (18/36) 
+  Generating static pages using 7 workers (27/36) 
+✓ Generating static pages using 7 workers (36/36) in 816ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/auth/admins
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/blogs
+├ ƒ /api/blogs/[id]
+├ ƒ /api/blogs/slug/[slug]
+├ ƒ /api/categories
+├ ƒ /api/consultations
+├ ƒ /api/consultations/[id]
+├ ƒ /api/contact-info
+├ ƒ /api/contacts
+├ ƒ /api/contacts/[id]
+├ ƒ /api/faq-categories
+├ ƒ /api/faqs
+├ ƒ /api/faqs/[id]
+├ ƒ /api/seed-blogs
+├ ƒ /api/stats
+├ ƒ /api/testimonials
+├ ƒ /api/testimonials/[id]
+├ ƒ /api/trusted-logos
+├ ƒ /api/upload
+├ ○ /blog
+├ ƒ /blog/[slug]
+├ ○ /contact
+├ ○ /dashboard
+├ ○ /dashboard/admins
+├ ○ /dashboard/blogs
+├ ƒ /dashboard/blogs/edit/[id]
+├ ○ /dashboard/blogs/new
+├ ○ /dashboard/categories
+├ ○ /dashboard/consultations
+├ ○ /dashboard/contact-info
+├ ○ /dashboard/contacts
+├ ○ /dashboard/faqs
+├ ○ /dashboard/login
+├ ○ /dashboard/testimonials
+├ ○ /dashboard/trusted-logos
+├ ○ /faq
+├ ○ /icon.png
+└ ○ /services
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -117,7 +117,7 @@ export default function WhyChooseUs() {
                 <h3 className="text-sm font-bold text-brand-navy mb-1">
                   {f.title}
                 </h3>
-                <p className="text-xs text-gray-500 leading-relaxed">
+                <p className="text-xs text-gray-500 leading-relaxed text-justify">
                   {f.description}
                 </p>
               </div>
@@ -144,7 +144,7 @@ export default function WhyChooseUs() {
                       <h3 className="text-base font-bold text-brand-navy mb-1">
                         {f.title}
                       </h3>
-                      <p className="text-sm text-gray-500 leading-relaxed">
+                      <p className="text-sm text-gray-500 leading-relaxed text-justify">
                         {f.description}
                       </p>
                     </div>
@@ -210,7 +210,7 @@ export default function WhyChooseUs() {
                       <h3 className="text-base font-bold text-brand-navy mb-1">
                         {f.title}
                       </h3>
-                      <p className="text-sm text-gray-500 leading-relaxed">
+                      <p className="text-sm text-gray-500 leading-relaxed text-justify">
                         {f.description}
                       </p>
                     </div>

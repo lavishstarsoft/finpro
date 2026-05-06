@@ -94,7 +94,7 @@ export default function Testimonials() {
                     </div>
                   </div>
 
-                  <p className={`text-gray-500 leading-relaxed flex-1 ${isBig ? "text-base" : "text-sm"}`}>
+                  <p className={`text-gray-500 leading-relaxed flex-1 text-justify ${isBig ? "text-base" : "text-sm"}`}>
                     &ldquo;{t.review}&rdquo;
                   </p>
 

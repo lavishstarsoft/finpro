@@ -55,7 +55,7 @@ export default function Footer() {
                 style={{ width: "auto" }}
               />
             </div>
-            <p className="text-sm text-white/40 leading-relaxed mb-6">
+            <p className="text-sm text-white/40 leading-relaxed mb-6 text-justify">
               Your trusted partner for financial compliance, taxation, and
               business advisory services since 2016.
             </p>

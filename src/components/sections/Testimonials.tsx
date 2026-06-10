@@ -57,8 +57,8 @@ export default function Testimonials() {
             Celebrating Our Clients&apos; Success
           </h2>
           <p className="text-gray-500 leading-relaxed">
-            We love hearing from our clients about their experience working with
-            us. Here&apos;s what some of them have to say.
+            We love hearing from our clients. Here&apos;s what some of them have
+            to say.
           </p>
         </div>
 

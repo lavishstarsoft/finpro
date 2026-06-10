@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="relative">
         {/* Sections BEFORE Statistics — scroll over it */}
         <div className="relative z-10 bg-white">
           <Hero />

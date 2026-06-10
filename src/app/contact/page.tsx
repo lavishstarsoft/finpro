@@ -12,10 +12,8 @@ import {
   Clock,
   ArrowRight,
   CheckCircle2,
-  MessageSquare,
   Building2,
   ChevronDown,
-  Send,
 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -31,68 +29,55 @@ type ContactInfoData = {
 // ─── Defaults (used while loading / fallback) ─────────────────────────────────
 
 const DEFAULTS: ContactInfoData = {
-  address: { line1: "Finpro Consulting & Outsourcing", line2: "Hyderabad, Telangana, India" },
+  address: { line1: "Finpro Consulting Services", line2: "Hyderabad, Telangana, India" },
   phones: ["+91 98765 43210", "+91 90000 12345"],
-  emails: ["info@finproconsulting.in", "support@finproconsulting.in"],
-  workingHours: { weekdays: "Mon – Sat: 9:00 AM – 7:00 PM", weekend: "Sunday: Closed" },
+  emails: ["info@finproconsulting.in"],
+  workingHours: { weekdays: "Mon – Sat: 10:00 AM – 7:00 PM", weekend: "Sunday: Closed" },
   mapUrl: "https://maps.google.com",
 };
 
-// ─── Static data ──────────────────────────────────────────────────────────────
-
 const services = [
-  "Income Tax & GST Filing",
+  "Tax & Compliance",
   "Business Registration",
-  "Virtual CFO Services",
-  "Accounting & Bookkeeping",
-  "Project Report & Finance",
-  "ROC / MCA Compliance",
-  "TDS & Payroll",
+  "Virtual CFO",
+  "Bookkeeping & Accounting",
+  "Project Finance Report",
   "Other",
 ];
 
 const whyContact = [
-  { icon: CheckCircle2, text: "Free initial consultation — no obligation" },
-  { icon: CheckCircle2, text: "Response within 4 business hours" },
-  { icon: CheckCircle2, text: "Dedicated expert assigned to your query" },
-  { icon: CheckCircle2, text: "Transparent pricing, no hidden charges" },
+  "Free initial consultation — no obligation, no commitment",
+  "Response within 4 business hours, guaranteed",
+  "Dedicated expert assigned to your specific query",
+  "Transparent pricing — no hidden charges, ever",
+  "Serving businesses across Hyderabad and pan-India",
 ];
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
+const processSteps = [
+  {
+    step: "1",
+    title: "Submit Form",
+    desc: "Takes less than 2 minutes.",
+  },
+  {
+    step: "2",
+    title: "Expert Review",
+    desc: "We review your query and assign the right specialist.",
+  },
+  {
+    step: "3",
+    title: "We Call You",
+    desc: "Within 4 business hours on the number provided.",
+  },
+  {
+    step: "4",
+    title: "Free Consultation",
+    desc: "A no-pressure 30-minute call to understand your needs.",
+  },
+];
 
-function buildContactCards(data: ContactInfoData) {
-  return [
-    {
-      icon: MapPin,
-      label: "Office Address",
-      lines: [data.address.line1, data.address.line2].filter(Boolean),
-      color: "text-brand-blue",
-      bg: "bg-brand-blue/10",
-    },
-    {
-      icon: Phone,
-      label: "Phone / WhatsApp",
-      lines: data.phones,
-      color: "text-emerald-600",
-      bg: "bg-emerald-500/10",
-      href: data.phones[0] ? `tel:${data.phones[0].replace(/\s/g, "")}` : undefined,
-    },
-    {
-      icon: Mail,
-      label: "Email Us",
-      lines: data.emails,
-      color: "text-brand-indigo",
-      bg: "bg-brand-indigo/10",
-      href: data.emails[0] ? `mailto:${data.emails[0]}` : undefined,
-    },
-    {
-      icon: Clock,
-      label: "Working Hours",
-      lines: [data.workingHours.weekdays, data.workingHours.weekend].filter(Boolean),
-      color: "text-amber-600",
-      bg: "bg-amber-500/10",
-    },
-  ];
+function phoneHref(phone: string) {
+  return `tel:${phone.replace(/\s/g, "")}`;
 }
 
 // ─── FadeIn ───────────────────────────────────────────────────────────────────
@@ -202,7 +187,7 @@ function ContactForm() {
             name="service" value={form.service} onChange={handleChange}
             className={`${inputClass} appearance-none pr-10 cursor-pointer`}
           >
-            <option value="">Select a service...</option>
+            <option value="">Select a service</option>
             {services.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
           <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -236,7 +221,7 @@ function ContactForm() {
         ) : (
           <>
             Send Message
-            <Send className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </>
         )}
       </button>
@@ -270,7 +255,7 @@ export default function ContactPage() {
       .catch(() => { /* keep defaults */ });
   }, []);
 
-  const contactInfo = buildContactCards(contactData);
+  const contactInfo = contactData;
 
   return (
     <>
@@ -290,17 +275,17 @@ export default function ContactPage() {
           <div className="container-max px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <div className="mb-5 animate-fade-in-up">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy shadow-sm">
-                <MessageSquare className="w-3.5 h-3.5 text-brand-blue" />
-                We respond within 4 business hours
+                ✅ We respond within 4 business hours
               </span>
             </div>
             <h1 className="animate-fade-in-up-d1 text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-brand-navy leading-[1.08] tracking-tight mb-5">
-              Let's Talk About <br />
-              <span className="gradient-text">Your Business</span>
+              Get a Free Consultation — <br />
+              <span className="gradient-text">No Obligation, No Jargon.</span>
             </h1>
-            <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto leading-relaxed">
-              Have a compliance question or need a quote? Reach out — our experts
-              are ready to help you simplify your financial journey.
+            <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed text-justify md:text-center">
+              Tell us about your business and we&apos;ll connect you with the right
+              expert within 4 business hours. Whether you have a compliance question,
+              need a quote, or just want to explore your options — we&apos;re here to help.
             </p>
           </div>
 
@@ -319,52 +304,89 @@ export default function ContactPage() {
                     Contact Information
                   </h2>
                   <p className="text-sm text-gray-500 leading-relaxed mb-6">
-                    Reach us through any channel below — or fill the form and we'll get back to you.
+                    Reach us through any channel below — or fill the form and we&apos;ll get back to you.
                   </p>
                 </FadeIn>
 
                 {/* Info cards */}
                 <div className="space-y-3">
-                  {contactInfo.map((info, i) => (
-                    <FadeIn key={info.label} delay={0.07 * i}>
-                      {info.href ? (
-                        <a href={info.href} className="group flex items-start gap-4 p-5 rounded-2xl border border-gray-100 hover:border-brand-blue/20 hover:shadow-md bg-white transition-all duration-300 block">
-                          <div className={`w-11 h-11 rounded-xl ${info.bg} flex items-center justify-center shrink-0`}>
-                            <info.icon className={`w-5 h-5 ${info.color}`} />
-                          </div>
-                          <div>
-                            <p className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">{info.label}</p>
-                            {info.lines.map((line) => (
-                              <p key={line} className="text-sm font-semibold text-brand-navy group-hover:text-brand-blue transition-colors">{line}</p>
-                            ))}
-                          </div>
-                        </a>
-                      ) : (
-                        <div className="flex items-start gap-4 p-5 rounded-2xl border border-gray-100 bg-white">
-                          <div className={`w-11 h-11 rounded-xl ${info.bg} flex items-center justify-center shrink-0`}>
-                            <info.icon className={`w-5 h-5 ${info.color}`} />
-                          </div>
-                          <div>
-                            <p className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">{info.label}</p>
-                            {info.lines.map((line) => (
-                              <p key={line} className="text-sm font-semibold text-brand-navy">{line}</p>
-                            ))}
-                          </div>
+                  <FadeIn delay={0.07}>
+                    <div className="flex items-start gap-4 p-5 rounded-2xl border border-gray-100 bg-white">
+                      <div className="w-11 h-11 rounded-xl bg-brand-blue/10 flex items-center justify-center shrink-0">
+                        <MapPin className="w-5 h-5 text-brand-blue" />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">📍 Office Address</p>
+                        <p className="text-sm font-semibold text-brand-navy">{contactInfo.address.line1}</p>
+                        <p className="text-sm font-semibold text-brand-navy">{contactInfo.address.line2}</p>
+                      </div>
+                    </div>
+                  </FadeIn>
+
+                  <FadeIn delay={0.14}>
+                    <div className="flex items-start gap-4 p-5 rounded-2xl border border-gray-100 bg-white">
+                      <div className="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
+                        <Phone className="w-5 h-5 text-emerald-600" />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">📞 Phone / WhatsApp</p>
+                        <div className="space-y-1">
+                          {contactInfo.phones.map((phone) => (
+                            <a
+                              key={phone}
+                              href={phoneHref(phone)}
+                              className="block text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors"
+                            >
+                              {phone}
+                            </a>
+                          ))}
                         </div>
-                      )}
-                    </FadeIn>
-                  ))}
+                      </div>
+                    </div>
+                  </FadeIn>
+
+                  <FadeIn delay={0.21}>
+                    <a
+                      href={`mailto:${contactInfo.emails[0]}`}
+                      className="group flex items-start gap-4 p-5 rounded-2xl border border-gray-100 hover:border-brand-blue/20 hover:shadow-md bg-white transition-all duration-300 block"
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-brand-indigo/10 flex items-center justify-center shrink-0">
+                        <Mail className="w-5 h-5 text-brand-indigo" />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">✉️ Email</p>
+                        {contactInfo.emails.map((email) => (
+                          <p key={email} className="text-sm font-semibold text-brand-navy group-hover:text-brand-blue transition-colors">
+                            {email}
+                          </p>
+                        ))}
+                      </div>
+                    </a>
+                  </FadeIn>
+
+                  <FadeIn delay={0.28}>
+                    <div className="flex items-start gap-4 p-5 rounded-2xl border border-gray-100 bg-white">
+                      <div className="w-11 h-11 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0">
+                        <Clock className="w-5 h-5 text-amber-600" />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">🕐 Working Hours</p>
+                        <p className="text-sm font-semibold text-brand-navy">{contactInfo.workingHours.weekdays}</p>
+                        <p className="text-sm font-semibold text-brand-navy">{contactInfo.workingHours.weekend}</p>
+                      </div>
+                    </div>
+                  </FadeIn>
                 </div>
 
                 {/* Why contact us */}
                 <FadeIn delay={0.3}>
                   <div className="bg-[#F8FAFC] rounded-2xl border border-gray-100 p-5">
-                    <p className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">Why Contact Us</p>
+                    <p className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">Why Contact Us?</p>
                     <div className="space-y-3">
-                      {whyContact.map((w) => (
-                        <div key={w.text} className="flex items-start gap-3">
+                      {whyContact.map((text) => (
+                        <div key={text} className="flex items-start gap-3">
                           <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                          <span className="text-sm text-gray-600">{w.text}</span>
+                          <span className="text-sm text-gray-600">{text}</span>
                         </div>
                       ))}
                     </div>
@@ -387,8 +409,35 @@ export default function ContactPage() {
           </div>
         </section>
 
+        {/* ── What Happens Next ─────────────────────────────────────────── */}
+        <section className="py-16 md:py-20 bg-[#F8FAFC] border-y border-gray-100">
+          <div className="container-max px-4 sm:px-6 lg:px-8">
+            <FadeIn className="text-center mb-12">
+              <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-2">
+                What Happens After You Submit?
+              </h2>
+            </FadeIn>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4 max-w-5xl mx-auto relative">
+              <div className="hidden lg:block absolute top-10 left-[12%] right-[12%] h-px bg-gradient-to-r from-brand-blue/20 via-brand-blue/40 to-brand-blue/20" />
+
+              {processSteps.map((item, i) => (
+                <FadeIn key={item.title} delay={0.08 * i}>
+                  <div className="relative bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-all duration-300 h-full text-center">
+                    <div className="w-10 h-10 rounded-full bg-brand-blue text-white text-sm font-bold flex items-center justify-center mx-auto mb-4 relative z-10">
+                      {item.step}
+                    </div>
+                    <h3 className="text-sm font-bold text-brand-navy mb-2">{item.title}</h3>
+                    <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── Map / Office Banner ──────────────────────────────────────── */}
-        <section className="bg-[#F8FAFC] py-16 md:py-20">
+        <section className="bg-white py-16 md:py-20">
           <div className="container-max px-4 sm:px-6 lg:px-8">
             <FadeIn>
               <div className="rounded-3xl overflow-hidden border border-gray-100 shadow-sm">
@@ -415,7 +464,6 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-white text-brand-navy px-6 py-3 rounded-full text-sm font-semibold hover:bg-brand-blue hover:text-white transition-all duration-200 group"
                     >
-                      <MapPin className="w-4 h-4" />
                       Get Directions
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </a>
@@ -425,17 +473,28 @@ export default function ContactPage() {
                 {/* Info strip */}
                 <div className="bg-white grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
                   {[
-                    { icon: Clock, label: "Working Hours", value: contactData.workingHours.weekdays },
-                    { icon: Phone, label: "Call Us", value: contactData.phones[0] || "" },
-                    { icon: Mail, label: "Email Us", value: contactData.emails[0] || "" },
+                    { label: "🕐 Working Hours", value: contactData.workingHours.weekdays },
+                    {
+                      label: "📞 Call Us",
+                      value: contactData.phones[0] || "",
+                      href: contactData.phones[0] ? phoneHref(contactData.phones[0]) : undefined,
+                    },
+                    {
+                      label: "✉️ Email Us",
+                      value: contactData.emails[0] || "",
+                      href: contactData.emails[0] ? `mailto:${contactData.emails[0]}` : undefined,
+                    },
                   ].map((item) => (
                     <div key={item.label} className="flex items-center gap-4 px-6 py-5">
-                      <div className="w-10 h-10 rounded-xl bg-brand-blue/10 flex items-center justify-center shrink-0">
-                        <item.icon className="w-4 h-4 text-brand-blue" />
-                      </div>
                       <div>
-                        <p className="text-[10px] font-bold text-gray-400 tracking-widest uppercase">{item.label}</p>
-                        <p className="text-sm font-semibold text-brand-navy">{item.value}</p>
+                        <p className="text-[10px] font-bold text-gray-400 tracking-widest uppercase mb-1">{item.label}</p>
+                        {item.href ? (
+                          <a href={item.href} className="text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors">
+                            {item.value}
+                          </a>
+                        ) : (
+                          <p className="text-sm font-semibold text-brand-navy">{item.value}</p>
+                        )}
                       </div>
                     </div>
                   ))}

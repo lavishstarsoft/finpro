@@ -6,9 +6,9 @@ import { ArrowRight, Phone, Mail, Sparkles, CheckCircle2 } from "lucide-react";
 import ConsultationButton from "@/components/ui/consultation-button";
 
 const benefits = [
-  "Free 30-min expert consultation",
+  "Free 30-minute expert consultation",
   "No obligation — zero hidden charges",
-  "Actionable compliance roadmap",
+  "Schedule a compliance roadmap call",
 ];
 
 export default function CTA() {

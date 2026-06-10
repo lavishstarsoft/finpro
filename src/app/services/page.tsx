@@ -29,18 +29,34 @@ const services = [
     id: "tax",
     icon: FileText,
     title: "Income Tax, GST, ROC & Payroll",
-    short: "End-to-end direct & indirect tax compliance and filing.",
+    ctaLabel: "Get a Quote for Tax Services",
+    short:
+      "End-to-end direct and indirect tax compliance and filing. We manage the full lifecycle — from registration to returns, audits, and penalty responses — so your business stays compliant all year round.",
     accent: "from-brand-blue to-cyan-400",
     iconBg: "bg-brand-blue/10",
     iconColor: "text-brand-blue",
     borderHover: "hover:border-brand-blue/30",
     items: [
-      { name: "Income Tax Returns (ITR 1 – 6)", desc: "Filing for individuals, firms, LLPs, and companies with full review." },
-      { name: "GST Registration & Filing", desc: "New GST registration, GSTR-1, GSTR-3B, GSTR-9 annual returns." },
-      { name: "ROC Annual Compliance", desc: "Annual filings, DIR-3 KYC, AOC-4, MGT-7 and event-based filings." },
-      { name: "TDS Management", desc: "Quarterly TDS returns, Form 16/16A, TDS payments and corrections." },
-      { name: "Payroll Processing", desc: "Monthly payroll, salary slips, PF/ESI compliance and Form 24Q." },
-      { name: "Tax Planning & Advisory", desc: "Proactive tax structuring to legally minimise your tax liability." },
+      {
+        name: "Income Tax Returns (ITR 1–6)",
+        desc: "Preparation and filing of Income Tax Returns for Individuals, Firms, LLPs, and Companies. Includes computation, form selection, and submission with full compliance.",
+      },
+      {
+        name: "GST Registration & Filing",
+        desc: "New GST registration, GSTR-1, GSTR-3B, GSTR-9 & 9C Annual return, GST reconciliation, and GST audit. We also handle GST notices and disputes on your behalf.",
+      },
+      {
+        name: "ROC Annual Compliance",
+        desc: "Annual filings with the Registrar of Companies — AOC-4, MGT-7, ADT-1, and board resolution filings. Stay compliant with MCA requirements without the paperwork burden.",
+      },
+      {
+        name: "TDS Management",
+        desc: "TDS/TCS calculation, quarterly returns (24Q, 26Q, 27Q), Form 16/16A issuance, and TDS reconciliation. Avoid penalties with timely, accurate filings.",
+      },
+      {
+        name: "Payroll Processing",
+        desc: "Monthly payroll processing, PF/ESI compliance, professional tax, payslip generation, and year-end Form 16 preparation for your entire team.",
+      },
     ],
     faqs: [
       { q: "What is the last date for filing ITR?", a: "For individuals, the standard due date is July 31 of the assessment year. For audit cases, it is October 31." },
@@ -51,18 +67,38 @@ const services = [
     id: "registration",
     icon: Building2,
     title: "Business Registration Services",
-    short: "Register your business structure the right way — fast.",
+    ctaLabel: "Register Your Business Today",
+    short:
+      "Register your business the right way, the first time. From selecting the ideal business structure to completing all regulatory filings, we make incorporation simple and fast.",
     accent: "from-brand-indigo to-purple-500",
     iconBg: "bg-brand-indigo/10",
     iconColor: "text-brand-indigo",
     borderHover: "hover:border-brand-indigo/30",
     items: [
-      { name: "Private Limited Company", desc: "Complete incorporation under Companies Act: SPICe+ form, DSC, DIN." },
-      { name: "LLP Registration", desc: "Limited Liability Partnership registration with MCA and LLP agreement drafting." },
-      { name: "One Person Company (OPC)", desc: "Perfect for solo founders — single-member company with limited liability." },
-      { name: "Partnership Firm", desc: "Partnership deed drafting and firm registration with the Registrar." },
-      { name: "MSME / Udyam Registration", desc: "Udyam portal registration for government scheme eligibility and benefits." },
-      { name: "Import Export Code (IEC)", desc: "DGFT IEC registration for businesses dealing in international trade." },
+      {
+        name: "Private Limited Company & OPC",
+        desc: "End-to-end Pvt Ltd incorporation including DSC, DIN, name reservation, MOA/AOA drafting, and Certificate of Incorporation. Typically completed in 7–10 working days.",
+      },
+      {
+        name: "LLP Registration",
+        desc: "Limited Liability Partnership formation with MCA filing, LLP agreement drafting, and partner onboarding. Ideal for professional services and consulting firms.",
+      },
+      {
+        name: "Partnership & Sole Proprietorship",
+        desc: "Simple, affordable registration for small businesses and sole traders. Includes partnership deed, MSME/Udyam registration, and basic GST setup.",
+      },
+      {
+        name: "Trademark Registration",
+        desc: "Protect your brand name and logo with trademark filing under the appropriate class. We conduct a prior-art search, prepare the application, and monitor status.",
+      },
+      {
+        name: "Import-Export Code (IEC)",
+        desc: "DGFT registration for businesses engaged in import or export of goods and services. Quick turnaround with full documentation support.",
+      },
+      {
+        name: "FSSAI, UDYAM & Other Licences",
+        desc: "Food licence (FSSAI), Shops & Establishments registration, professional tax registration, and other state-level licences as required by your industry.",
+      },
     ],
     faqs: [
       { q: "How long does Pvt Ltd incorporation take?", a: "Typically 7–10 working days after all documents are submitted, subject to MCA processing time." },
@@ -73,18 +109,34 @@ const services = [
     id: "cfo",
     icon: TrendingUp,
     title: "Virtual CFO Services",
-    short: "CFO-level financial intelligence — without the full-time cost.",
+    ctaLabel: "Explore Virtual CFO Plans",
+    short:
+      "CFO-level financial intelligence without the full-time cost. Finpro's Virtual CFO service gives growing businesses access to strategic financial leadership — on a flexible, cost-effective basis.",
     accent: "from-emerald-500 to-teal-400",
     iconBg: "bg-emerald-500/10",
     iconColor: "text-emerald-600",
     borderHover: "hover:border-emerald-500/30",
     items: [
-      { name: "MIS Reporting", desc: "Monthly management reports: P&L, balance sheet, cash flow, KPIs." },
-      { name: "Budgeting & Forecasting", desc: "Annual budgets, rolling forecasts, and variance analysis." },
-      { name: "Cash Flow Management", desc: "Cash flow projections, working capital monitoring and alerts." },
-      { name: "Financial Strategy", desc: "Strategic advice on pricing, cost optimisation, and profitability levers." },
-      { name: "Investor Readiness", desc: "Pitch deck financials, data room setup, and due diligence support." },
-      { name: "Cost Optimisation", desc: "Identifying cost reduction opportunities across your P&L." },
+      {
+        name: "Cash Flow Management",
+        desc: "Weekly and monthly cash flow planning, forecasting, and monitoring. We identify potential shortfalls before they become crises.",
+      },
+      {
+        name: "MIS Reporting & Dashboards",
+        desc: "Custom management information system (MIS) reports — P&L, balance sheet, budget vs actual, and KPI dashboards — delivered monthly or as needed.",
+      },
+      {
+        name: "Budgeting & Financial Planning",
+        desc: "Annual budget preparation, quarterly reviews, scenario modelling, and long-range financial forecasting to support your strategic decisions.",
+      },
+      {
+        name: "Investor Relations & Fundraising Support",
+        desc: "Financial model preparation, investor pitch deck support, due diligence coordination, and cap table management for startups seeking funding.",
+      },
+      {
+        name: "Banking & Treasury",
+        desc: "Banking relationship management, loan structuring, working capital optimisation, and treasury operations support.",
+      },
     ],
     faqs: [
       { q: "Who needs a Virtual CFO?", a: "Startups, SMEs, and businesses scaling beyond ₹1 Cr turnover who need financial clarity without hiring a full-time CFO." },
@@ -95,18 +147,30 @@ const services = [
     id: "accounting",
     icon: BookOpen,
     title: "Accounting & Bookkeeping",
-    short: "Accurate, timely books — so your financials are always audit-ready.",
+    ctaLabel: "Get a Bookkeeping Quote",
+    short:
+      "Accurate, timely books — so you are always audit-ready and always in control of your finances. We manage your day-to-day accounting so you can focus on your business.",
     accent: "from-amber-500 to-orange-400",
     iconBg: "bg-amber-500/10",
     iconColor: "text-amber-600",
     borderHover: "hover:border-amber-500/30",
     items: [
-      { name: "Monthly Bookkeeping", desc: "Day-to-day transaction recording in Tally, Zoho Books, or QuickBooks." },
-      { name: "Bank Reconciliation", desc: "Monthly BRS to ensure books match bank statements — zero discrepancies." },
-      { name: "Ledger Maintenance", desc: "Proper chart of accounts, ledger grouping, and year-end balancing." },
-      { name: "Financial Statements", desc: "Profit & Loss, Balance Sheet, and Cash Flow Statements as per Schedule III." },
-      { name: "Accounts Payable & Receivable", desc: "Vendor payments tracking, debtor follow-up, and ageing analysis." },
-      { name: "Audit Preparation", desc: "Pre-audit file preparation, workpapers, and audit support services." },
+      {
+        name: "Monthly Bookkeeping",
+        desc: "Complete recording of all financial transactions using Tally, QuickBooks, or Zoho Books. Includes bank reconciliation, ledger maintenance, and expense tracking.",
+      },
+      {
+        name: "Accounts Payable & Receivable",
+        desc: "Invoice processing, vendor payments, customer collections, and AR/AP ageing reports to keep your working capital healthy.",
+      },
+      {
+        name: "Payroll Accounting",
+        desc: "Payroll journal entries, PF/ESI posting, salary register preparation, and integration with your payroll processing system.",
+      },
+      {
+        name: "Financial Statements",
+        desc: "Monthly and quarterly profit & loss statements, balance sheets, and cash flow statements — prepared to accounting standards and ready for audit or board review.",
+      },
     ],
     faqs: [
       { q: "Which accounting software do you work with?", a: "We work with Tally ERP, Tally Prime, Zoho Books, QuickBooks, and can adapt to your existing setup." },
@@ -116,19 +180,31 @@ const services = [
   {
     id: "finance",
     icon: Landmark,
-    title: "Project Report & Finance",
-    short: "Investor- and banker-ready reports to fund your next growth phase.",
+    title: "Project Finance & Report",
+    ctaLabel: "Start Your Project Report",
+    short:
+      "Investor-ready financial projections and bankable project reports for businesses seeking loans, grants, or equity funding. We help you present your numbers with clarity and confidence.",
     accent: "from-rose-500 to-pink-400",
     iconBg: "bg-rose-500/10",
     iconColor: "text-rose-600",
     borderHover: "hover:border-rose-500/30",
     items: [
-      { name: "Bank Loan Project Reports", desc: "Detailed project reports for MSME, term loans, and CC/OD limits." },
-      { name: "CMA Data Preparation", desc: "Credit Monitoring Arrangement data as required by banks for working capital." },
-      { name: "Financial Projections", desc: "5-year P&L, balance sheet, cash flow projections with assumptions." },
-      { name: "Subsidy Applications", desc: "State and central subsidy scheme applications with supporting financials." },
-      { name: "MUDRA / Startup India", desc: "Applications under MUDRA, Startup India, and MSME loan guarantee schemes." },
-      { name: "Working Capital Assessment", desc: "Analysis and documentation of working capital requirements for banks." },
+      {
+        name: "Project Report Preparation",
+        desc: "Detailed project reports for bank loans and government schemes — including technical write-up, market analysis, financial projections, and viability assessment.",
+      },
+      {
+        name: "CMA Data",
+        desc: "Credit Monitoring Arrangement (CMA) data preparation for working capital and term loan applications with banks and NBFCs.",
+      },
+      {
+        name: "Financial Projections & Modelling",
+        desc: "5-year revenue and expense projections, break-even analysis, ROI calculations, and sensitivity analysis tailored to your industry and business model.",
+      },
+      {
+        name: "MSME & Government Scheme Applications",
+        desc: "Assistance with MSME loan schemes, CGTMSE, Mudra loans, Startup India applications, and other government funding programmes.",
+      },
     ],
     faqs: [
       { q: "What is CMA data?", a: "Credit Monitoring Arrangement data is a financial report required by banks to assess working capital and term loan eligibility." },
@@ -204,8 +280,7 @@ export default function ServicesPage() {
             <div className="max-w-3xl mx-auto text-center">
               <div className="mb-5 animate-fade-in-up">
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy shadow-sm">
-                  <ShieldCheck className="w-3.5 h-3.5 text-brand-blue" />
-                  Five Areas of Expertise · Hyderabad, India
+                  📍 Five Areas of Expertise · Hyderabad, India
                 </span>
               </div>
               <h1 className="animate-fade-in-up-d1 text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-brand-navy leading-[1.08] tracking-tight mb-5">
@@ -213,20 +288,20 @@ export default function ServicesPage() {
                 <span className="gradient-text">Under One Roof</span>
               </h1>
               <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-10 leading-relaxed">
-                From business registration and tax filing to Virtual CFO and
-                project finance — Finpro handles it all so you can focus on
+                From Business registrations and tax filing to Virtual CFO and
+                project finance — Finpro handles it all, so you can focus on
                 building your business.
               </p>
 
               {/* Quick nav pills */}
-              <div className="animate-fade-in-up-d3 flex flex-wrap justify-center gap-2 mb-2">
+              <div className="animate-fade-in-up-d3 flex flex-wrap justify-center gap-2 mb-2 max-w-4xl mx-auto">
                 {services.map((s) => (
                   <a
                     key={s.id}
                     href={`#${s.id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy hover:border-brand-blue/40 hover:text-brand-blue shadow-sm transition-all duration-200"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy hover:border-brand-blue/40 hover:text-brand-blue shadow-sm transition-all duration-200 leading-snug text-center"
                   >
-                    <s.icon className="w-3.5 h-3.5" />
+                    <s.icon className="w-3.5 h-3.5 shrink-0" />
                     {s.title}
                   </a>
                 ))}
@@ -278,7 +353,7 @@ export default function ServicesPage() {
                   <FadeIn delay={0.15}>
                     <ConsultationButton className={`mt-8 bg-gradient-to-r ${service.accent} text-white rounded-full px-7 h-12 text-sm font-bold shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl group`}>
                       <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                        Enquire About {service.title}
+                        {service.ctaLabel ?? `Enquire About ${service.title}`}
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                     </ConsultationButton>
@@ -287,6 +362,9 @@ export default function ServicesPage() {
 
                 {/* Right — items grid */}
                 <FadeIn delay={0.1}>
+                  <p className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">
+                    What&apos;s Included
+                  </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {service.items.map((item, i) => (
                       <motion.div

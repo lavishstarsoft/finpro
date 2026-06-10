@@ -4,49 +4,41 @@ import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
-  ShieldCheck,
-  Clock,
   Users,
-  HeadphonesIcon,
-  Lock,
-  ThumbsUp,
+  UserCheck,
+  CircleDollarSign,
+  Clock,
+  Briefcase,
+  MapPin,
 } from "lucide-react";
 
-// LEFT side features (icon on right, text right-aligned → faces center)
 const leftFeatures = [
   {
-    icon: Clock,
-    title: "On-Time Every Time",
-    description: "Every deadline tracked and met with absolute precision.",
+    icon: Users,
+    text: "Professional team with 15+ years of hands-on Compliance Experience",
   },
   {
-    icon: HeadphonesIcon,
-    title: "24/7 Support",
-    description: "Round-the-clock assistance for all your financial queries.",
+    icon: UserCheck,
+    text: "Dedicated relationship manager assigned to every client",
   },
   {
-    icon: ThumbsUp,
-    title: "Client Satisfaction",
-    description: "98% client retention rate with 500+ happy businesses.",
+    icon: CircleDollarSign,
+    text: "Transparent pricing — no hidden charges, ever",
   },
 ];
 
-// RIGHT side features (icon on left, text left-aligned → faces center)
 const rightFeatures = [
   {
-    icon: ShieldCheck,
-    title: "End-to-End Compliance",
-    description: "Complete tax, GST & ROC compliance handled under one roof.",
+    icon: Clock,
+    text: "Response within 4 business hours, guaranteed",
   },
   {
-    icon: Users,
-    title: "Expert Professionals",
-    description: "Experienced CAs, CSs and financial advisors at your service.",
+    icon: Briefcase,
+    text: "Multi-industry expertise: IT, manufacturing, retail, real estate, startups",
   },
   {
-    icon: Lock,
-    title: "Data Security",
-    description: "Bank-grade encryption and strict data privacy protocols.",
+    icon: MapPin,
+    text: "Serving clients across Hyderabad and pan-India",
   },
 ];
 
@@ -57,8 +49,8 @@ export default function WhyChooseUs() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="why-us" className="py-20 md:py-28 bg-white overflow-hidden">
-      <div className="container-max px-4 sm:px-6 lg:px-8" ref={ref}>
+    <section id="why-us" className="relative py-20 md:py-28 bg-white overflow-hidden">
+      <div className="container-max px-4 sm:px-6 lg:px-8 relative" ref={ref}>
         {/* Header */}
         <div className="text-center mb-16">
           <motion.span
@@ -67,7 +59,7 @@ export default function WhyChooseUs() {
             transition={{ duration: 0.5 }}
             className="inline-block text-brand-blue text-sm font-semibold tracking-wider uppercase mb-3"
           >
-            Why Businesses Trust Us
+            Why Choose Finpro
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
@@ -75,7 +67,7 @@ export default function WhyChooseUs() {
             transition={{ duration: 0.55, delay: 0.1 }}
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-navy"
           >
-            Why Choose Finpro
+            Why Businesses Choose Finpro
           </motion.h2>
         </div>
 
@@ -104,7 +96,7 @@ export default function WhyChooseUs() {
           </motion.div>
           {allFeatures.map((f, i) => (
             <motion.div
-              key={f.title}
+              key={f.text}
               initial={{ opacity: 0, y: 28 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
               transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
@@ -113,14 +105,9 @@ export default function WhyChooseUs() {
               <div className="w-12 h-12 rounded-full bg-brand-indigo flex items-center justify-center shrink-0">
                 <f.icon className="w-5 h-5 text-white" />
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-brand-navy mb-1">
-                  {f.title}
-                </h3>
-                <p className="text-xs text-gray-500 leading-relaxed text-justify">
-                  {f.description}
-                </p>
-              </div>
+              <p className="text-sm text-gray-500 leading-relaxed text-justify pt-3">
+                {f.text}
+              </p>
             </motion.div>
           ))}
         </div>
@@ -134,20 +121,15 @@ export default function WhyChooseUs() {
               <div className="flex flex-col gap-10">
                 {leftFeatures.map((f, i) => (
                   <motion.div
-                    key={f.title}
+                    key={f.text}
                     initial={{ opacity: 0, x: -50 }}
                     animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
                     transition={{ duration: 0.55, delay: 0.2 + i * 0.12 }}
                     className="flex items-start gap-4 justify-end text-right"
                   >
-                    <div className="min-w-0">
-                      <h3 className="text-base font-bold text-brand-navy mb-1">
-                        {f.title}
-                      </h3>
-                      <p className="text-sm text-gray-500 leading-relaxed text-justify">
-                        {f.description}
-                      </p>
-                    </div>
+                    <p className="text-sm text-gray-500 leading-relaxed text-justify pt-3 min-w-0">
+                      {f.text}
+                    </p>
                     <div className="w-14 h-14 rounded-full bg-brand-indigo flex items-center justify-center shrink-0 shadow-lg shadow-brand-indigo/20">
                       <f.icon className="w-6 h-6 text-white" />
                     </div>
@@ -197,7 +179,7 @@ export default function WhyChooseUs() {
               <div className="flex flex-col gap-10">
                 {rightFeatures.map((f, i) => (
                   <motion.div
-                    key={f.title}
+                    key={f.text}
                     initial={{ opacity: 0, x: 50 }}
                     animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
                     transition={{ duration: 0.55, delay: 0.2 + i * 0.12 }}
@@ -206,14 +188,9 @@ export default function WhyChooseUs() {
                     <div className="w-14 h-14 rounded-full bg-brand-indigo flex items-center justify-center shrink-0 shadow-lg shadow-brand-indigo/20">
                       <f.icon className="w-6 h-6 text-white" />
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="text-base font-bold text-brand-navy mb-1">
-                        {f.title}
-                      </h3>
-                      <p className="text-sm text-gray-500 leading-relaxed text-justify">
-                        {f.description}
-                      </p>
-                    </div>
+                    <p className="text-sm text-gray-500 leading-relaxed text-justify pt-3 min-w-0">
+                      {f.text}
+                    </p>
                   </motion.div>
                 ))}
               </div>

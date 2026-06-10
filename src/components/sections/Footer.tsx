@@ -1,11 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
 import {
-  FileText,
-  Building2,
-  TrendingUp,
-  BookOpen,
-  Landmark,
   MapPin,
   Phone,
   Mail,
@@ -15,19 +10,19 @@ import {
 } from "lucide-react";
 
 const quickLinks = [
-  { label: "Home", href: "#" },
-  { label: "Services", href: "#services" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
   { label: "About Us", href: "/about" },
-  { label: "Why Choose Us", href: "#why-us" },
-  { label: "Contact", href: "#cta" },
+  { label: "Why Choose Us", href: "/#why-us" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const serviceLinks = [
-  { label: "Tax & Compliance", icon: FileText },
-  { label: "Business Registration", icon: Building2 },
-  { label: "Virtual CFO", icon: TrendingUp },
-  { label: "Bookkeeping", icon: BookOpen },
-  { label: "Project Finance", icon: Landmark },
+  { label: "Tax & Compliance", href: "/services#tax" },
+  { label: "Business Registration", href: "/services#registration" },
+  { label: "Virtual CFO", href: "/services#cfo" },
+  { label: "Bookkeeping", href: "/services#accounting" },
+  { label: "Project Finance", href: "/services#finance" },
 ];
 
 const socialLinks = [
@@ -48,7 +43,7 @@ export default function Footer() {
             <div className="mb-4">
               <Image
                 src="/logo.png"
-                alt="Finpro Consulting & Outsourcing"
+                alt="Finpro Consulting Services"
                 width={150}
                 height={44}
                 className="h-10 brightness-0 invert"
@@ -101,10 +96,9 @@ export default function Footer() {
               {serviceLinks.map((s) => (
                 <li key={s.label}>
                   <a
-                    href="#services"
-                    className="flex items-center gap-2 text-sm text-white/40 hover:text-brand-blue transition-colors duration-200"
+                    href={s.href}
+                    className="text-sm text-white/40 hover:text-brand-blue transition-colors duration-200"
                   >
-                    <s.icon className="w-3.5 h-3.5" />
                     {s.label}
                   </a>
                 </li>
@@ -133,11 +127,11 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:info@finpro.in"
+                  href="mailto:info@finproconsulting.in"
                   className="flex items-center gap-3 text-sm text-white/40 hover:text-brand-blue transition-colors"
                 >
                   <Mail className="w-4 h-4 flex-shrink-0 text-white/30" />
-                  info@finpro.in
+                  info@finproconsulting.in
                 </a>
               </li>
             </ul>
@@ -147,12 +141,13 @@ export default function Footer() {
         <Separator className="bg-white/10 mb-8" />
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/30">
-          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-            <p>&copy; {new Date().getFullYear()} Finpro Consulting & Outsourcing. All rights reserved.</p>
-            <div className="flex gap-6">
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
+            <p>&copy; {new Date().getFullYear()} Finpro Consulting Services. All rights reserved.</p>
+            <div className="flex items-center gap-3">
               <a href="#" className="hover:text-white/50 transition-colors">
                 Privacy Policy
               </a>
+              <span className="text-white/20">·</span>
               <a href="#" className="hover:text-white/50 transition-colors">
                 Terms of Service
               </a>

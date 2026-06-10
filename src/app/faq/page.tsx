@@ -142,6 +142,32 @@ function FaqAccordion({ q, a, index }: { q: string; a: string; index: number }) 
   );
 }
 
+// ─── FAQ JSON-LD ────────────────────────────────────────────────────────────
+
+function FaqJsonLd({ faqs }: { faqs: FaqItem[] }) {
+  if (faqs.length === 0) return null;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function FaqPage() {
@@ -194,6 +220,7 @@ export default function FaqPage() {
 
   return (
     <>
+      <FaqJsonLd faqs={allFaqs} />
       <Navbar />
       <main>
 
@@ -211,8 +238,7 @@ export default function FaqPage() {
             <div className="max-w-2xl mx-auto text-center">
               <div className="mb-5 animate-fade-in-up">
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy shadow-sm">
-                  <HelpCircle className="w-3.5 h-3.5 text-brand-blue" />
-                  {allFaqs.length}+ Questions Answered
+                  32+ Questions Answered
                 </span>
               </div>
               <h1 className="animate-fade-in-up-d1 text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-brand-navy leading-[1.08] tracking-tight mb-5">
@@ -220,8 +246,8 @@ export default function FaqPage() {
                 <span className="gradient-text">Questions</span>
               </h1>
               <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed text-justify md:text-center">
-                Quick answers to the most common questions about our services,
-                tax compliance, and business registration in India.
+                Quick answers to the most common questions about GST, income tax,
+                business registration, and financial compliance in India.
               </p>
 
               {/* Search bar */}
@@ -366,8 +392,9 @@ export default function FaqPage() {
                     <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
                       Still Have Questions?
                     </h3>
-                    <p className="text-white/50 text-sm leading-relaxed max-w-sm text-justify">
-                      Can't find what you're looking for? Talk to our experts — we're happy to help with any compliance or registration query.
+                    <p className="text-white/50 text-sm leading-relaxed max-w-sm text-justify md:text-left mx-auto md:mx-0">
+                      Can&apos;t find what you&apos;re looking for? Talk to our experts — we&apos;re
+                      happy to help with any compliance, tax, or registration query.
                     </p>
                   </div>
 

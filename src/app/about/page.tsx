@@ -16,10 +16,8 @@ import {
   Clock,
   Users,
   Lightbulb,
-  Award,
   TrendingUp,
   CheckCircle2,
-  MapPin,
   Star,
   Building2,
   BadgeCheck,
@@ -29,9 +27,9 @@ import {
 
 const stats = [
   { value: "500+", label: "Businesses Served" },
-  { value: "8+", label: "Years of Experience" },
+  { value: "8+", label: "Years of Expertise" },
   { value: "98%", label: "Client Retention" },
-  { value: "5", label: "Service Verticals" },
+  { value: "100%", label: "Compliance Focus" },
 ];
 
 const mvp = [
@@ -58,13 +56,51 @@ const mvp = [
   },
 ];
 
-const values = [
-  { icon: ShieldCheck, title: "Integrity", desc: "Highest ethical standards in every client interaction.", color: "text-brand-blue", bg: "bg-brand-blue" },
-  { icon: Target, title: "Precision", desc: "Meticulous accuracy on every filing and deadline.", color: "text-violet-400", bg: "bg-violet-500" },
-  { icon: Clock, title: "Timeliness", desc: "Compliance deadlines are non-negotiable — we make sure.", color: "text-amber-400", bg: "bg-amber-500" },
-  { icon: Users, title: "Client Focus", desc: "Your business goals drive every decision we take.", color: "text-emerald-400", bg: "bg-emerald-500" },
-  { icon: Lightbulb, title: "Innovation", desc: "Smarter, faster compliance through continuous evolution.", color: "text-rose-400", bg: "bg-rose-500" },
-  { icon: Award, title: "Excellence", desc: "Quality that speaks for itself across every engagement.", color: "text-orange-400", bg: "bg-orange-500" },
+const industries = [
+  "Information Technology & SaaS",
+  "Manufacturing & Trading",
+  "Retail & E-commerce",
+  "Real Estate & Construction",
+  "Healthcare & Pharmaceuticals",
+  "Startups & Early-Stage Ventures",
+];
+
+const approach = [
+  {
+    icon: Users,
+    title: "Client First",
+    desc: "we explain everything in plain language, not jargon",
+    color: "text-brand-blue",
+    bg: "bg-brand-blue",
+  },
+  {
+    icon: Clock,
+    title: "Proactive",
+    desc: "we alert you to compliance deadlines before they become penalties",
+    color: "text-amber-400",
+    bg: "bg-amber-500",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Transparent",
+    desc: "fixed pricing with no surprise bills",
+    color: "text-emerald-400",
+    bg: "bg-emerald-500",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Dedicated",
+    desc: "a named relationship manager for every client",
+    color: "text-violet-400",
+    bg: "bg-violet-500",
+  },
+  {
+    icon: Lightbulb,
+    title: "Tech-Enabled",
+    desc: "modern tools for faster turnaround and real-time visibility",
+    color: "text-rose-400",
+    bg: "bg-rose-500",
+  },
 ];
 
 const milestones = [
@@ -184,11 +220,10 @@ export default function AboutPage() {
           <div className="absolute bottom-40 right-10 w-96 h-96 bg-brand-indigo/[0.04] rounded-full blur-3xl" />
 
           <div className="container-max px-4 sm:px-6 lg:px-8 relative z-10">
-            {/* badge */}
+            {/* Announcement bar */}
             <div className="flex justify-center mb-6 animate-fade-in-up">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy shadow-sm">
-                <MapPin className="w-3.5 h-3.5 text-brand-blue" />
-                Hyderabad, India · Est. 2016
+                📍 Hyderabad, India · Est. 2016
               </span>
             </div>
 
@@ -198,8 +233,8 @@ export default function AboutPage() {
                 <span className="gradient-text">Financial Partner</span>
               </h1>
               <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-2xl mx-auto mb-12 leading-relaxed text-justify md:text-center">
-                Since 2016, Finpro has simplified compliance, taxation, and
-                financial advisory for 500+ businesses across India.
+                Since 2016, Finpro Consulting Services has simplified Compliance,
+                Taxation, and Financial Advisory for 500+ businesses across India.
               </p>
             </div>
 
@@ -287,22 +322,23 @@ export default function AboutPage() {
                 </FadeIn>
                 <FadeIn delay={0.1}>
                   <p className="text-gray-500 leading-relaxed mb-5 text-justify">
-                    Finpro was founded in Hyderabad in 2016 by Chartered
-                    Accountants, Company Secretaries, and financial professionals
-                    who saw one clear problem — businesses wasting too much time
-                    on compliance instead of building great products.
+                    Finpro Consulting Services was founded in 2016 in Hyderabad
+                    with a single, clear purpose: to make financial compliance
+                    simple, accessible, and stress-free for Indian businesses of
+                    all sizes.
                   </p>
                   <p className="text-gray-500 leading-relaxed mb-5 text-justify">
-                    By combining deep domain expertise with a genuine
-                    client-first mindset, we handle the full complexity of Indian
-                    taxation, GST, ROC filings, and financial advisory — so our
-                    clients never have to worry about it.
+                    We saw too many businesses — especially startups and growing
+                    SMEs — lose time, money, and peace of mind navigating complex
+                    tax laws, GST obligations, and registration procedures. Finpro
+                    was built to change that.
                   </p>
                   <p className="text-gray-500 leading-relaxed text-justify">
-                    Today we serve 500+ businesses across industries, from
-                    early-stage startups to established enterprises, with the
-                    same commitment to accuracy, timeliness, and trust we started
-                    with.
+                    Today, we serve 500+ businesses across sectors — from
+                    early-stage startups to mid-size enterprises — offering
+                    end-to-end compliance, accounting, and financial advisory
+                    services. Our team combines deep regulatory expertise with
+                    a practical, client-first mindset.
                   </p>
                 </FadeIn>
               </div>
@@ -351,7 +387,44 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ── Core Values ───────────────────────────────────────────────── */}
+        {/* ── Industries We Serve ───────────────────────────────────────── */}
+        <section className="py-20 md:py-28 bg-white">
+          <div className="container-max px-4 sm:px-6 lg:px-8">
+            <FadeIn className="text-center mb-14 max-w-2xl mx-auto">
+              <span className="inline-block text-brand-blue text-sm font-semibold tracking-widest uppercase mb-3">
+                Industries We Serve
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-navy mb-4">
+                Built for Your Industry
+              </h2>
+              <p className="text-gray-500 leading-relaxed">
+                We bring deep, sector-specific knowledge to every engagement:
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.1}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-4xl mx-auto">
+                {industries.map((item, i) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.04 * i, duration: 0.4 }}
+                    className="flex items-center gap-3 bg-[#F8FAFC] rounded-xl px-4 py-3.5 border border-gray-100 shadow-sm hover:shadow-md hover:border-brand-blue/20 transition-all duration-200 group"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-brand-blue shrink-0" />
+                    <span className="text-sm text-brand-navy font-medium group-hover:text-brand-blue transition-colors">
+                      {item}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Our Approach ──────────────────────────────────────────────── */}
         <section className="py-20 md:py-28 bg-brand-navy relative overflow-hidden">
           {/* grid pattern */}
           <div
@@ -368,32 +441,35 @@ export default function AboutPage() {
           <div className="container-max px-4 sm:px-6 lg:px-8 relative z-10">
             <FadeIn className="mb-14">
               <span className="inline-block text-brand-blue text-sm font-semibold tracking-widest uppercase mb-3">
-                The Finpro Way
+                What Sets Us Apart
               </span>
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
-                  Our Core Values
+                  Our Approach
                 </h2>
                 <p className="text-white/40 text-sm max-w-xs md:text-right leading-relaxed">
-                  Six principles that guide everything we do for our clients.
+                  Five principles that define how we work with every client.
                 </p>
               </div>
             </FadeIn>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {values.map((v, i) => (
-                <FadeIn key={v.title} delay={0.07 * i}>
-                  <div className="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] transition-all duration-300">
+            <div className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+              {approach.map((v, i) => (
+                <FadeIn
+                  key={v.title}
+                  delay={0.07 * i}
+                  className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]"
+                >
+                  <div className="group flex items-start gap-4 p-6 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] transition-all duration-300 h-full">
                     <div
                       className={`w-10 h-10 rounded-xl ${v.bg}/20 border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}
                     >
                       <v.icon className={`w-5 h-5 ${v.color}`} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white mb-1">
-                        {v.title}
-                      </h3>
-                      <p className="text-xs text-white/40 leading-relaxed">
+                      <p className="text-sm text-white/70 leading-relaxed">
+                        <span className="font-bold text-white">{v.title}</span>
+                        {" — "}
                         {v.desc}
                       </p>
                     </div>
@@ -552,24 +628,21 @@ export default function AboutPage() {
                 <div className="relative z-10 px-8 md:px-16 py-16 md:py-20">
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
                     <div className="max-w-xl">
-                      <span className="inline-block text-brand-blue text-sm font-semibold tracking-widest uppercase mb-4">
-                        Let's Work Together
-                      </span>
                       <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
-                        Ready to Simplify Your{" "}
-                        <span className="gradient-text">Compliance?</span>
+                        Let&apos;s Build Your Compliance Foundation
                       </h2>
                       <p className="text-white/50 leading-relaxed">
-                        Get a free consultation with our experts — we'll show
-                        you exactly how Finpro can take compliance off your
-                        plate.
+                        Whether you&apos;re just starting out or looking to
+                        optimise an established business, our team is ready to
+                        help. Book a free 30-minute consultation — no
+                        commitment required.
                       </p>
                     </div>
 
                     <div className="flex flex-col sm:flex-row lg:flex-col gap-4 shrink-0">
                       <ConsultationButton className="bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full px-8 h-12 text-sm font-semibold shadow-lg shadow-brand-blue/30 transition-all hover:-translate-y-0.5 group whitespace-nowrap">
                         <span className="inline-flex items-center gap-2">
-                          Get Free Consultation
+                          Book Free Consultation
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                         </span>
                       </ConsultationButton>

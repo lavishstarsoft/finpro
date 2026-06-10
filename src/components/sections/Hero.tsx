@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import ConsultationButton from "@/components/ui/consultation-button";
 import {
   ArrowRight,
@@ -140,32 +141,38 @@ export default function Hero() {
           <div className="mb-6 animate-fade-in-up">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-semibold text-brand-navy shadow-sm">
               <Star className="w-3.5 h-3.5 text-brand-indigo fill-brand-indigo" />
-              Trusted by 500+ Businesses Since 2016
+              Trusted by 500+ Businesses Since 2016 · Hyderabad, India
             </span>
           </div>
 
           {/* Headline */}
           <h1 className="animate-fade-in-up-d1 flex flex-col items-center text-[clamp(0.7rem,6.5vw,4rem)] font-bold text-brand-navy leading-[1.2] md:leading-[1.1] tracking-tight mb-5">
             <span className="whitespace-nowrap">Smart Financial <span className="text-brand-blue">Compliance</span></span>
-            <span className="whitespace-nowrap text-brand-navy/80">for Growing Businesses.</span>
+            <span className="whitespace-nowrap text-brand-navy/80">for Growing Indian Businesses.</span>
           </h1>
 
           {/* Subheadline */}
           <p className="animate-fade-in-up-d2 text-base md:text-lg text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed text-justify md:text-center">
-            We simplify tax, compliance, and financial management so you can
-            focus on building your business.
+          We handle your Tax Compliance and Financial Management - <br></br>so you can focus entirely
+          on Building your Business.
           </p>
 
-          {/* CTA Button */}
-          <div className="animate-fade-in-up-d3">
+          {/* CTA Buttons */}
+          <div className="animate-fade-in-up-d3 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <ConsultationButton
               className="bg-brand-indigo hover:bg-brand-indigo/90 text-white rounded-[5px] px-7 h-12 text-sm font-semibold shadow-lg shadow-brand-indigo/20 transition-all hover:shadow-xl hover:shadow-brand-indigo/25 hover:-translate-y-0.5 group"
             >
               <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                Get Started
+                Get Free Consultation
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </ConsultationButton>
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center px-7 h-12 rounded-[5px] border border-gray-200 bg-white text-brand-navy text-sm font-semibold shadow-sm hover:border-brand-indigo/40 hover:text-brand-indigo transition-all hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              Explore Our Services
+            </Link>
           </div>
         </div>
 

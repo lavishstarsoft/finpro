@@ -22,16 +22,16 @@ export default function About() {
               <span className="gradient-text">Financial Compliance</span>
             </h2>
             <p className="text-gray-500 leading-relaxed mb-5 text-justify">
-              Finpro Consulting & Outsourcing has been helping businesses since
-              2016 with comprehensive financial compliance, registrations,
-              taxation, and advisory services. We combine deep domain expertise
-              with a client-first approach to deliver results that matter.
+              Finpro Consulting Services has been simplifying Financial Compliance
+              for Businesses since 2016. With deep expertise in Income Tax, GST,
+              Company Law, and Financial Advisory, we take a client-first approach
+              — delivering results that matter.
             </p>
             <p className="text-gray-500 leading-relaxed text-justify">
-              Whether you&apos;re a startup navigating your first compliance
-              requirements or an established enterprise optimising your financial
-              operations, our team of experienced professionals ensures you stay
-              compliant, efficient, and growth-ready.
+              Whether you&apos;re a Startup navigating your first Compliance
+              requirements or an established enterprise optimising your Financial
+              Operations, our team of Seasoned Professionals ensures you stay
+              Compliant, Efficient, and Growth-ready.
             </p>
           </div>
 

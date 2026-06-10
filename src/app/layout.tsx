@@ -66,7 +66,7 @@ export default function RootLayout({
         <link rel="icon" href="/logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/logo.png" />
       </head>
-      <body className="font-sans antialiased" suppressHydrationWarning>
+      <body className="relative font-sans antialiased" suppressHydrationWarning>
         {children}
         <WhatsAppButton />
       </body>

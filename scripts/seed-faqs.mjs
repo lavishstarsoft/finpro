@@ -3,7 +3,7 @@
 
 import { MongoClient } from "mongodb";
 import * as dotenv from "dotenv";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 import { dirname, resolve } from "path";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -17,18 +17,36 @@ const categories = [
   {
     id: "general", label: "General",
     faqs: [
-      { q: "Who is Finpro Consulting & Outsourcing?", a: "Finpro is a Hyderabad-based financial compliance firm founded in 2016. We offer end-to-end services covering income tax, GST, ROC compliance, business registration, virtual CFO, bookkeeping, and project finance — all under one roof for 500+ businesses across India." },
-      { q: "Which industries do you serve?", a: "We serve clients across IT & software, manufacturing, real estate, healthcare, retail, e-commerce, hospitality, education, and more. Our services are tailored to your industry's specific compliance needs." },
-      { q: "How do I get started with Finpro?", a: "Simply book a free consultation through our website or call us directly. Our experts will assess your requirements and recommend exactly the services you need — with transparent pricing and no obligation." },
-      { q: "Do you serve clients outside Hyderabad?", a: "Yes. While we are based in Hyderabad, we serve clients across Telangana, Andhra Pradesh, and other states remotely. All our services are fully accessible via digital communication, cloud-based document sharing, and video consultations." },
-      { q: "What is your typical response time?", a: "We respond to all queries within 4 business hours. For urgent compliance matters, we offer priority support with same-day response." },
+      {
+        q: "Who is Finpro Consulting Services?",
+        a: "Finpro Consulting Services is a Hyderabad-based financial compliance and advisory firm founded in 2016. We specialise in GST, income tax, business registration, accounting, Virtual CFO services, and project finance — serving 500+ businesses across India.",
+      },
+      {
+        q: "Which industries do you serve?",
+        a: "We work with businesses across a wide range of sectors including information technology, manufacturing, retail, e-commerce, real estate, healthcare, and startups. If your business operates in India and has compliance obligations, we can help.",
+      },
+      {
+        q: "How do I get started with Finpro?",
+        a: "Getting started is simple. Click 'Get Free Consultation' on any page, fill in your details, and one of our experts will call you within 4 business hours. The initial consultation is completely free with no commitment required.",
+      },
+      {
+        q: "Do you serve clients outside Hyderabad?",
+        a: "Yes. While we are headquartered in Hyderabad, Telangana, we serve clients across India. All our services can be delivered remotely with the same quality and responsiveness as our local clients receive.",
+      },
+      {
+        q: "What is your typical response time?",
+        a: "We respond to all enquiries within 4 business hours. For urgent compliance matters, WhatsApp us directly on +91 98765 43210 and a team member will assist you as soon as possible.",
+      },
     ],
   },
   {
     id: "tax", label: "Tax & GST",
     faqs: [
+      {
+        q: "When is the GST return filing deadline?",
+        a: "GSTR-1 is due on the 11th of the following month (monthly filers) or the 13th after the quarter end (quarterly filers). GSTR-3B is due on the 20th of the following month. Annual return GSTR-9 is due by 31st December of the following financial year. Deadlines can change — contact us for the latest schedule.",
+      },
       { q: "What is the last date for filing Income Tax Returns (ITR)?", a: "For individuals and HUFs (non-audit cases), the due date is July 31 of the assessment year. For businesses requiring audit, it is October 31. Revised returns can be filed until December 31 of the assessment year." },
-      { q: "Who is required to file a GST return?", a: "Any business registered under GST must file returns. Regular taxpayers file GSTR-1 (outward supplies) and GSTR-3B (summary return) monthly or quarterly, plus GSTR-9 (annual return) once a year. Composition dealers file GSTR-4 annually." },
       { q: "What documents are needed for GST registration?", a: "You need: PAN card, Aadhaar card of proprietor/directors, proof of business address (electricity bill / rent agreement), bank account statement or cancelled cheque, business incorporation certificate (if applicable), and a passport-size photo." },
       { q: "What is the penalty for late GST filing?", a: "Late fee for GSTR-3B is ₹50 per day (₹20 for nil returns), up to a maximum of ₹5,000. In addition, interest at 18% per annum applies on the outstanding tax liability from the due date." },
       { q: "What is TDS and who deducts it?", a: "TDS (Tax Deducted at Source) is income tax deducted at the time of payment by the payer. Employers deduct TDS on salaries; businesses deduct TDS on contractor payments, rent, professional fees, etc. TDS returns must be filed quarterly." },
@@ -39,44 +57,106 @@ const categories = [
   {
     id: "registration", label: "Business Registration",
     faqs: [
-      { q: "What is the difference between a Private Limited Company and an LLP?", a: "A Pvt Ltd company is a separate legal entity with shareholders and limited liability, suitable for businesses seeking investment. An LLP (Limited Liability Partnership) combines partnership flexibility with limited liability, has lower compliance requirements, and is ideal for professionals and service businesses." },
-      { q: "How long does Pvt Ltd incorporation take?", a: "Typically 7–10 working days after all documents are submitted, subject to MCA processing. The process includes DIN allotment, name reservation, SPICe+ filing, and Certificate of Incorporation." },
-      { q: "What is a One Person Company (OPC)?", a: "An OPC is a company with a single member (director and shareholder). It offers limited liability to a solo founder without needing co-founders. Since the 2020 Companies Act amendment, NRIs can also form OPCs." },
-      { q: "Is GST registration mandatory for all businesses?", a: "GST registration is mandatory if your annual turnover exceeds ₹40 lakh (₹20 lakh for service providers, ₹10 lakh for special category states). It is also mandatory for e-commerce sellers, inter-state supply businesses, and those making taxable supplies regardless of turnover." },
-      { q: "What is MSME / Udyam Registration and its benefits?", a: "Udyam Registration (formerly MSME registration) classifies your business as Micro, Small, or Medium. Benefits include: priority sector lending access, lower loan interest rates, protection against delayed payments (Section 43B(h)), government scheme eligibility, and preference in government tenders." },
-      { q: "What is an Import Export Code (IEC) and when do I need one?", a: "IEC is a 10-digit code issued by DGFT, mandatory for any business importing or exporting goods and services. It is a one-time registration with no renewal required and is typically processed within 1–2 working days." },
+      {
+        q: "How long does it take to register a Private Limited Company?",
+        a: "A Private Limited Company can typically be incorporated in 7–10 working days, subject to MCA processing times and document readiness. We manage the entire process — DSC, DIN, name approval, MOA/AOA, and Certificate of Incorporation.",
+      },
+      {
+        q: "What is the minimum capital required to register a company?",
+        a: "There is no minimum paid-up capital requirement for a Private Limited Company in India since the Companies Act 2013 amendment. However, authorised capital (on which stamp duty is paid) typically starts at ₹1 lakh.",
+      },
+      {
+        q: "What is the difference between a Private Limited Company and an LLP?",
+        a: "A Private Limited Company has shareholders and directors, is better suited for businesses seeking external investment, and has more compliance requirements. An LLP has partners, limited liability protection, fewer annual compliances, and is ideal for professional services firms and small businesses. We help you choose the right structure for your goals.",
+      },
+      {
+        q: "Do I need a physical office address to register a company?",
+        a: "Yes, a registered office address in India is mandatory. It can be a residential address at the time of incorporation, provided an NOC from the property owner is available. We can guide you on registered office requirements in Hyderabad and other cities.",
+      },
+      {
+        q: "Can Finpro handle trademark registration?",
+        a: "Yes. We assist with trademark searches, application filing, class selection, and status monitoring. A trademark registration provides legal protection for your brand name and logo across India.",
+      },
+      {
+        q: "What is the cost of GST registration?",
+        a: "GST registration itself is free on the government portal. Our professional fee for handling the complete registration process — document preparation, application filing, and follow-up — starts from a transparent fixed fee. Contact us for an exact quote.",
+      },
     ],
   },
   {
     id: "cfo", label: "Virtual CFO",
     faqs: [
-      { q: "Who needs a Virtual CFO?", a: "Startups, SMEs, and growing businesses (typically ₹1 Cr+ turnover) who need CFO-level financial insight — but cannot justify the cost of a full-time CFO. Virtual CFO services are also ideal for founders who want investor-ready financials or need help with fundraising." },
-      { q: "What is included in MIS Reporting?", a: "Monthly MIS (Management Information System) reports include: Profit & Loss statement, Balance Sheet, Cash Flow statement, Budget vs Actual analysis, key business KPIs (receivables, payables, margins), and custom reports tailored to your business." },
-      { q: "How is a Virtual CFO different from a regular accountant?", a: "An accountant handles recording and compliance. A CFO provides financial strategy — cash flow planning, fundraising preparation, profitability analysis, cost optimisation, and business advisory. A Virtual CFO delivers CFO-level strategic input at a fraction of the full-time cost." },
-      { q: "Can a Virtual CFO help with investor due diligence?", a: "Yes. We prepare investor-ready financials, data room documentation, financial projections (3–5 year P&L, balance sheet, cash flow), valuation support, and assist with the due diligence process during funding rounds." },
-      { q: "What tools do you use for Virtual CFO services?", a: "We work with Tally Prime, Zoho Books, QuickBooks, Excel/Google Sheets for MIS, and can adapt to your existing stack. All data is shared securely through cloud-based platforms." },
+      {
+        q: "What does a Virtual CFO do for a business?",
+        a: "A Virtual CFO provides the same strategic financial guidance as a full-time Chief Financial Officer — cash flow management, MIS reporting, budgeting, investor relations, and financial planning — without the cost of a full-time hire. Ideal for growing businesses that need senior financial oversight on a flexible basis.",
+      },
+      {
+        q: "When should I hire a Virtual CFO?",
+        a: "Consider a Virtual CFO when: your business turnover crosses ₹1 crore and financial decisions are becoming complex; you are preparing for a funding round; you need monthly MIS reports for management decisions; or your current accountant handles only compliance but not strategy.",
+      },
+      {
+        q: "How is a Virtual CFO different from an accountant?",
+        a: "An accountant focuses on recording transactions, filing returns, and maintaining books — essential compliance work. A Virtual CFO operates at a higher strategic level: analysing financial performance, guiding business decisions, managing investor relations, and planning for growth. Finpro provides both.",
+      },
+      {
+        q: "What reporting will I receive with the Virtual CFO service?",
+        a: "You will receive monthly MIS reports including P&L, balance sheet, cash flow statement, budget vs actual analysis, and key financial KPIs. Reports are customised to your business and delivered in a format your management team can act on immediately.",
+      },
+      {
+        q: "How much does a Virtual CFO cost?",
+        a: "Our Virtual CFO service is priced on a monthly retainer basis, scaled to the size and complexity of your business. It is significantly more cost-effective than a full-time CFO hire. Contact us for a customised quote.",
+      },
     ],
   },
   {
     id: "accounting", label: "Accounting",
     faqs: [
-      { q: "Which accounting software do you work with?", a: "We work with Tally ERP 9, Tally Prime, Zoho Books, QuickBooks Online, and Busy Accounting. We can onboard to your existing setup or recommend the best fit based on your business size and needs." },
-      { q: "Is monthly bookkeeping mandatory for companies?", a: "Yes. The Companies Act, 2013 requires every company to maintain proper books of accounts. GST law also requires monthly reconciliation of accounts with GST returns. Proper bookkeeping also helps avoid scrutiny during IT assessments." },
-      { q: "What is bank reconciliation and why is it important?", a: "Bank reconciliation is the process of matching your book entries with your bank statement to identify discrepancies. It ensures accuracy of your financial records, detects errors or fraud, and is required for statutory audits and tax assessments." },
-      { q: "What financial statements do you prepare?", a: "We prepare all statutory financial statements as per Schedule III of the Companies Act: Profit & Loss Account, Balance Sheet, Cash Flow Statement, Notes to Accounts, and Statement of Changes in Equity (for companies)." },
+      {
+        q: "What accounting software do you use?",
+        a: "We work with Tally ERP, QuickBooks, Zoho Books, and other major platforms. If you already have a preferred software, we adapt to it. If you are starting fresh, we recommend the best fit for your business size and industry.",
+      },
+      {
+        q: "How often will I receive financial reports?",
+        a: "Monthly financial statements (P&L and balance sheet) are standard with our bookkeeping packages. Management dashboards and cash flow reports can be provided weekly or fortnightly based on your requirements.",
+      },
+      {
+        q: "Will you handle my payroll as well?",
+        a: "Yes. Our accounting packages can include payroll processing — monthly payslip generation, PF/ESI calculations, professional tax, TDS on salary, and year-end Form 16 preparation for your employees.",
+      },
+      {
+        q: "My books are a mess — can you clean them up?",
+        a: "Absolutely. Finpro specialises in bookkeeping cleanup and catch-up for businesses that are behind on their accounts. Whether it's one quarter or multiple years, we work systematically to reconstruct accurate records and get you back on track.",
+      },
     ],
   },
   {
     id: "finance", label: "Project Finance",
     faqs: [
-      { q: "What is a Project Report and why do banks require it?", a: "A project report is a comprehensive document that presents your business plan, projected financials (P&L, balance sheet, cash flow), market analysis, and repayment capacity to a bank. Banks require it to assess the viability of your project before sanctioning loans." },
-      { q: "What is CMA Data?", a: "CMA (Credit Monitoring Arrangement) data is a standardised financial report required by banks for working capital and term loan assessments. It includes historical financials, projected financials, and ratio analysis in a banker-prescribed format." },
-      { q: "Can you help with MUDRA Loan applications?", a: "Yes. We prepare the project report, financial projections, and application documentation for MUDRA loans under Shishu (up to ₹50,000), Kishore (₹50,000–₹5 lakh), and Tarun (₹5–₹10 lakh) categories." },
-      { q: "What government subsidies can you help apply for?", a: "We assist with Telangana and AP state industrial subsidies, T-IDEA scheme, MSME Cluster Development Programme, PLI (Production Linked Incentive) schemes, Startup India recognition, and various SIDBI and NABARD-linked schemes." },
-      { q: "How long does it take to prepare a project report?", a: "A standard project report takes 3–5 working days after receiving your business details and financial inputs. Complex reports for large loans or subsidy applications may take 7–10 working days." },
+      {
+        q: "What is a project report and why do I need one?",
+        a: "A project report (also called a detailed project report or DPR) is a comprehensive document presented to banks, NBFCs, or government bodies when applying for a business loan or grant. It outlines your business plan, market opportunity, technical details, and 5-year financial projections to demonstrate viability and repayment capacity.",
+      },
+      {
+        q: "What is CMA data and why do banks ask for it?",
+        a: "CMA (Credit Monitoring Arrangement) data is a standardised financial statement format required by banks for working capital and term loan assessments. It includes historical financials and projected figures in a specific format. Finpro prepares CMA data as part of our loan application support.",
+      },
+      {
+        q: "Which government schemes can Finpro help me apply for?",
+        a: "We assist with a range of central and state government schemes including CGTMSE (collateral-free loans), Pradhan Mantri Mudra Yojana, Startup India recognition, MSME Udyam registration, and various Telangana state incentive schemes. Eligibility varies — contact us to assess which schemes apply to your business.",
+      },
+      {
+        q: "How long does it take to prepare a project report?",
+        a: "A standard project report for a bank loan takes 5–7 working days, subject to information availability from your end. For complex infrastructure or manufacturing projects, allow 10–15 working days. We work to your loan application deadline.",
+      },
+      {
+        q: "Can you help if my loan was rejected?",
+        a: "Yes. We conduct a review of the rejection reason, revise the project report or CMA data accordingly, and help you reapply with a stronger application — either to the same bank or an alternative lender.",
+      },
     ],
   },
 ];
+
+export { categories };
 
 async function seed() {
   const client = new MongoClient(uri);
@@ -110,4 +190,7 @@ async function seed() {
   await client.close();
 }
 
-seed().catch(console.error);
+const isDirectRun = import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirectRun) {
+  seed().catch(console.error);
+}

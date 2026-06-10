@@ -103,7 +103,7 @@ export default function Statistics() {
   const blobBotY = useTransform(scrollYProgress, [0, 1], ["50px", "-80px"]);
 
   return (
-    <section className="relative py-12 sm:py-16 md:py-20 lg:py-28">
+    <section ref={ref} className="relative py-12 sm:py-16 md:py-20 lg:py-28">
       {/* Dark gradient background — overflow-hidden only on this layer */}
       <div className="absolute inset-0 overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
         {/* Subtle light blobs — parallax */}
@@ -111,7 +111,7 @@ export default function Statistics() {
         <motion.div style={{ y: blobBotY }} className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-white/[0.02] rounded-full blur-[100px]" />
       </div>
 
-      <div className="container-max px-4 sm:px-6 lg:px-8 relative" ref={ref}>
+      <div className="container-max px-4 sm:px-6 lg:px-8 relative">
         {/* ── Top Card ── */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}

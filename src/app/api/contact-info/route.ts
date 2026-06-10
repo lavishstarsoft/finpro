@@ -4,13 +4,13 @@ import { getDb } from "@/lib/mongodb";
 const DEFAULT_CONTACT_INFO = {
   key: "contact-info",
   address: {
-    line1: "Finpro Consulting & Outsourcing",
+    line1: "Finpro Consulting Services",
     line2: "Hyderabad, Telangana, India",
   },
   phones: ["+91 98765 43210", "+91 90000 12345"],
-  emails: ["info@finproconsulting.in", "support@finproconsulting.in"],
+  emails: ["info@finproconsulting.in"],
   workingHours: {
-    weekdays: "Mon – Sat: 9:00 AM – 7:00 PM",
+    weekdays: "Mon – Sat: 10:00 AM – 7:00 PM",
     weekend: "Sunday: Closed",
   },
   mapUrl: "https://maps.google.com",
